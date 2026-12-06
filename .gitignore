@@ -7,3 +7,4 @@ packages/typescript/dist/
 packages/python/.venv/
 .promptfoo/
 packages/rust/target/
+.brief-map-index/

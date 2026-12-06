@@ -22,7 +22,3 @@ Do not score request volume without reviewing the workflow and licensing constra
 - `out-of-scope`: the request depends on proprietary data, unsupported runtime behavior, or a vendor-specific workflow with no portable contract.
 
 Before accepting a normative capability, require either a real sanitized fixture with public-use permission or a documented workflow that independent users can reproduce. Fixture sharing is optional; requests without a fixture can still be triaged as `needs-example` or `candidate-adapter`.
-
-## Deferred: `okf-aget`
-
-The earlier `okf-aget` mention remains unprioritized. Its identity, repository, interface, and intended workflow have not been confirmed in this project context. Do not create a dependency or design an integration until those details and a concrete use case are available. Reassess it using this same rubric when that evidence exists.
