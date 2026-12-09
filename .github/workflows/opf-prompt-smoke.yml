@@ -1,0 +1,29 @@
+name: OPF prompt smoke
+
+on:
+  pull_request:
+    paths: &smoke-paths
+      - .github/workflows/opf-prompt-smoke.yml
+      - evals/promptbarrier_smoke.py
+      - examples/support.reply.md
+      - packages/python/**
+  push:
+    branches: ["**"]
+    paths: *smoke-paths
+
+permissions:
+  contents: read
+
+jobs:
+  support-reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e packages/python 'promptbarrier==0.1.1'
+      - name: Check the rendered support prompt
+        run: python evals/promptbarrier_smoke.py >> "$GITHUB_STEP_SUMMARY"

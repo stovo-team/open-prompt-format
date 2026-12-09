@@ -241,6 +241,15 @@ npx promptfoo eval -c evals/promptfooconfig.yaml
 
 Model requests may incur provider charges. Change the providers and test cases in [the Promptfoo config](evals/promptfooconfig.yaml) to match your setup.
 
+To check rendering and transport without provider credentials, run the smoke check with Python 3.11 or later.
+
+```sh
+python -m pip install -e packages/python 'promptbarrier==0.1.1'
+python evals/promptbarrier_smoke.py
+```
+
+The loopback endpoint echoes the rendered messages. The check verifies their order, the instruction against inventing order details, and substitution of a synthetic customer message. Intentional changes to this contract belong in the same PR as updates to the smoke assertions. Use the paired Promptfoo eval above to measure live model behavior.
+
 ## Version and digest
 
 In `opf/0.1`, `version` is a human-managed file-level SemVer. In `opf/0.2`, the file omits `version`; `opf release` binds a SemVer to a committed bundle using an annotated Git tag and SHA-256 digest. `source_digest` / `sourceDigest` still identifies one normalized source file. See the [registry contract](spec/REGISTRY.md) for exact rules.
